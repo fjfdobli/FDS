@@ -60,11 +60,12 @@ The database consists of the following main tables:
    ```
    mysql -u root -p < createDB.sql
    ```
-4. Start the server:
+4. Copy `.env.example` to `.env` and fill in your MySQL user and password.
+5. Start the server:
    ```
    node server.js
    ```
-5. Access the application at http://localhost:3000
+6. Access the application at http://localhost:3000
 
 ## Testing
 
