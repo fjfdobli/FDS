@@ -11,11 +11,35 @@ const storage = multer.diskStorage({
   },
   filename: function (req, file, cb) {
     const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9)
-    cb(null, file.fieldname + '-' + uniqueSuffix + path.extname(file.originalname))
+    cb(null, file.fieldname + '-' + uniqueSuffix + path.extname(file.originalname).toLowerCase())
   }
 })
 
-const upload = multer({ storage: storage })
+// Uploads are served from our own origin, so only image extensions may be stored there.
+const POSTER_TYPES = {
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp'
+}
+
+const upload = multer({
+  storage: storage,
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: function (req, file, cb) {
+    const ext = path.extname(file.originalname).toLowerCase()
+    if (POSTER_TYPES[ext] && POSTER_TYPES[ext] === file.mimetype) return cb(null, true)
+    cb(new Error('Poster must be a JPEG, PNG, GIF or WebP image'))
+  }
+})
+
+function posterUpload(req, res, next) {
+  upload.single('poster')(req, res, function (err) {
+    if (err) return res.status(400).json({ message: err.message })
+    next()
+  })
+}
 
 router.get('/', async (req, res) => {
   try {
@@ -126,7 +150,7 @@ router.get('/:id/showtimes', async (req, res) => {
   }
 })
 
-router.post('/', upload.single('poster'), async (req, res) => {
+router.post('/', posterUpload, async (req, res) => {
   try {
     const { title, description, duration, genre, rating, release_date } = req.body
     
@@ -148,7 +172,7 @@ router.post('/', upload.single('poster'), async (req, res) => {
   }
 })
 
-router.put('/:id', upload.single('poster'), async (req, res) => {
+router.put('/:id', posterUpload, async (req, res) => {
   try {
     const { title, description, duration, genre, rating, release_date } = req.body
     
