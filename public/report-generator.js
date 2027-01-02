@@ -105,7 +105,7 @@ async function generatePdfReport() {
       errorNote.innerHTML = `
         <div class="notification-content">
           <span class="notification-icon"><i class="fas fa-exclamation-circle"></i></span>
-          <span>Failed to generate PDF report: ${error.message}</span>
+          <span>Failed to generate PDF report: ${escapeHtml(error.message)}</span>
         </div>
         <button class="notification-close">&times;</button>
       `;
@@ -690,7 +690,7 @@ function showNotification(message, type) {
         <span class="notification-icon">
           <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'info' ? 'info-circle' : 'exclamation-circle'}"></i>
         </span>
-        <span>${message}</span>
+        <span>${escapeHtml(message)}</span>
       </div>
       <button class="notification-close">&times;</button>
     `;

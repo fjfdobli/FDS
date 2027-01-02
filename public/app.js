@@ -359,12 +359,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
       row.innerHTML = `
           <td>
-              <img src="${posterUrl}" alt="${movie.title}" class="movie-poster">
+              <img src="${escapeHtml(posterUrl)}" alt="${escapeHtml(movie.title)}" class="movie-poster">
           </td>
-          <td>${movie.title}</td>
-          <td>${movie.genre || 'N/A'}</td>
-          <td>${movie.duration || 0} min</td>
-          <td><span class="badge badge-${(movie.rating || 'PG').toLowerCase().replace('-', '')}">${movie.rating || 'PG'}</span></td>
+          <td>${escapeHtml(movie.title)}</td>
+          <td>${escapeHtml(movie.genre || 'N/A')}</td>
+          <td>${escapeHtml(movie.duration || 0)} min</td>
+          <td><span class="badge badge-${escapeHtml((movie.rating || 'PG').toLowerCase().replace('-', ''))}">${escapeHtml(movie.rating || 'PG')}</span></td>
           <td>${formattedDate}</td>
           <td>
               <div class="table-actions">
@@ -412,10 +412,10 @@ document.addEventListener('DOMContentLoaded', function() {
           row.setAttribute('data-id', cinema.cinema_id)
           
           row.innerHTML = `
-              <td>${cinema.name || 'N/A'}</td>
-              <td>${cinema.city || 'N/A'}</td>
-              <td>${cinema.address || 'N/A'}</td>
-              <td>${cinema.contact_number || 'N/A'}</td>
+              <td>${escapeHtml(cinema.name || 'N/A')}</td>
+              <td>${escapeHtml(cinema.city || 'N/A')}</td>
+              <td>${escapeHtml(cinema.address || 'N/A')}</td>
+              <td>${escapeHtml(cinema.contact_number || 'N/A')}</td>
               <td>
                   <div class="table-actions">
                       <button class="btn btn-sm btn-outline-primary edit-cinema" title="Edit">
@@ -469,11 +469,11 @@ document.addEventListener('DOMContentLoaded', function() {
           }) : 'Invalid Date'
           
           row.innerHTML = `
-              <td>${booking.username || 'N/A'}</td>
-              <td>${booking.movie_title || 'N/A'}</td>
+              <td>${escapeHtml(booking.username || 'N/A')}</td>
+              <td>${escapeHtml(booking.movie_title || 'N/A')}</td>
               <td>${formattedDate}</td>
-              <td><span class="badge badge-${(booking.booking_status || 'pending').toLowerCase()}">${booking.booking_status || 'Pending'}</span></td>
-              <td>${booking.promo_code || 'None'}</td>
+              <td><span class="badge badge-${escapeHtml((booking.booking_status || 'pending').toLowerCase())}">${escapeHtml(booking.booking_status || 'Pending')}</span></td>
+              <td>${escapeHtml(booking.promo_code || 'None')}</td>
               <td>
                   <div class="table-actions">
                       <button class="btn btn-sm btn-outline-primary edit-booking" title="Edit">
@@ -604,22 +604,22 @@ document.addEventListener('DOMContentLoaded', function() {
                   </div>
                   <div class="modal-body">
                       <form id="cinema-form">
-                          <input type="hidden" id="cinema-id" value="${cinema.cinema_id}">
+                          <input type="hidden" id="cinema-id" value="${escapeHtml(cinema.cinema_id)}">
                           <div class="form-group">
                               <label class="form-label">Cinema Name</label>
-                              <input type="text" id="cinema-name" class="form-control" value="${cinema.name || ''}" placeholder="Enter cinema name">
+                              <input type="text" id="cinema-name" class="form-control" value="${escapeHtml(cinema.name || '')}" placeholder="Enter cinema name">
                           </div>
                           <div class="form-group">
                               <label class="form-label">City</label>
-                              <input type="text" id="cinema-city" class="form-control" value="${cinema.city || ''}" placeholder="Enter city">
+                              <input type="text" id="cinema-city" class="form-control" value="${escapeHtml(cinema.city || '')}" placeholder="Enter city">
                           </div>
                           <div class="form-group">
                               <label class="form-label">Address</label>
-                              <input type="text" id="cinema-address" class="form-control" value="${cinema.address || ''}" placeholder="Enter address">
+                              <input type="text" id="cinema-address" class="form-control" value="${escapeHtml(cinema.address || '')}" placeholder="Enter address">
                           </div>
                           <div class="form-group">
                               <label class="form-label">Contact Number</label>
-                              <input type="text" id="cinema-contact" class="form-control" value="${cinema.contact_number || ''}" placeholder="Enter contact number">
+                              <input type="text" id="cinema-contact" class="form-control" value="${escapeHtml(cinema.contact_number || '')}" placeholder="Enter contact number">
                           </div>
                       </form>
                   </div>
@@ -733,7 +733,7 @@ document.addEventListener('DOMContentLoaded', function() {
                   </div>
                   <div class="modal-body">
                       <form id="booking-form">
-                          <input type="hidden" id="booking-id" value="${booking.booking_id}">
+                          <input type="hidden" id="booking-id" value="${escapeHtml(booking.booking_id)}">
                           <div class="form-group">
                               <label class="form-label">Booking Status</label>
                               <select id="booking-status" class="form-control form-select">
@@ -752,11 +752,11 @@ document.addEventListener('DOMContentLoaded', function() {
                           <div class="booking-details">
                               <div class="detail-item">
                                   <span class="detail-label">User:</span>
-                                  <span class="detail-value">${booking.username || 'N/A'}</span>
+                                  <span class="detail-value">${escapeHtml(booking.username || 'N/A')}</span>
                               </div>
                               <div class="detail-item">
                                   <span class="detail-label">Movie:</span>
-                                  <span class="detail-value">${booking.movie_title || 'N/A'}</span>
+                                  <span class="detail-value">${escapeHtml(booking.movie_title || 'N/A')}</span>
                               </div>
                               <div class="detail-item">
                                   <span class="detail-label">Booking Date:</span>
@@ -936,7 +936,7 @@ document.addEventListener('DOMContentLoaded', function() {
               <span class="notification-icon">
                   <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'info' ? 'info-circle' : 'exclamation-circle'}"></i>
               </span>
-              <span>${message}</span>
+              <span>${escapeHtml(message)}</span>
           </div>
           <button class="notification-close">&times;</button>
       `
@@ -1194,12 +1194,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
       row.innerHTML = `
         <td>
-          <img src="${posterUrl}" alt="${movie.title}" class="movie-poster">
+          <img src="${escapeHtml(posterUrl)}" alt="${escapeHtml(movie.title)}" class="movie-poster">
         </td>
-        <td>${movie.title}</td>
-        <td>${movie.genre || 'N/A'}</td>
-        <td>${movie.duration || 0} min</td>
-        <td><span class="badge badge-${(movie.rating || 'PG').toLowerCase().replace('-', '')}">${movie.rating || 'PG'}</span></td>
+        <td>${escapeHtml(movie.title)}</td>
+        <td>${escapeHtml(movie.genre || 'N/A')}</td>
+        <td>${escapeHtml(movie.duration || 0)} min</td>
+        <td><span class="badge badge-${escapeHtml((movie.rating || 'PG').toLowerCase().replace('-', ''))}">${escapeHtml(movie.rating || 'PG')}</span></td>
         <td>${formattedDate}</td>
         <td>
           <div class="table-actions">
@@ -1247,10 +1247,10 @@ document.addEventListener('DOMContentLoaded', function() {
       row.setAttribute('data-id', cinema.cinema_id)
       
       row.innerHTML = `
-        <td>${cinema.name || 'N/A'}</td>
-        <td>${cinema.city || 'N/A'}</td>
-        <td>${cinema.address || 'N/A'}</td>
-        <td>${cinema.contact_number || 'N/A'}</td>
+        <td>${escapeHtml(cinema.name || 'N/A')}</td>
+        <td>${escapeHtml(cinema.city || 'N/A')}</td>
+        <td>${escapeHtml(cinema.address || 'N/A')}</td>
+        <td>${escapeHtml(cinema.contact_number || 'N/A')}</td>
         <td>
           <div class="table-actions">
             <button class="btn btn-sm btn-outline-primary edit-cinema" title="Edit">
@@ -1304,11 +1304,11 @@ document.addEventListener('DOMContentLoaded', function() {
       }) : 'Invalid Date'
       
       row.innerHTML = `
-        <td>${booking.username || 'N/A'}</td>
-        <td>${booking.movie_title || 'N/A'}</td>
+        <td>${escapeHtml(booking.username || 'N/A')}</td>
+        <td>${escapeHtml(booking.movie_title || 'N/A')}</td>
         <td>${formattedDate}</td>
-        <td><span class="badge badge-${(booking.booking_status || 'pending').toLowerCase()}">${booking.booking_status || 'Pending'}</span></td>
-        <td>${booking.promo_code || 'None'}</td>
+        <td><span class="badge badge-${escapeHtml((booking.booking_status || 'pending').toLowerCase())}">${escapeHtml(booking.booking_status || 'Pending')}</span></td>
+        <td>${escapeHtml(booking.promo_code || 'None')}</td>
         <td>
           <div class="table-actions">
             <button class="btn btn-sm btn-outline-primary edit-booking" title="Edit">
@@ -1837,9 +1837,9 @@ document.addEventListener('DOMContentLoaded', function() {
       }) : 'N/A'
       
       row.innerHTML = `
-        <td>${user.username || 'N/A'}</td>
-        <td>${user.email || 'N/A'}</td>
-        <td>${user.phone_number || 'N/A'}</td>
+        <td>${escapeHtml(user.username || 'N/A')}</td>
+        <td>${escapeHtml(user.email || 'N/A')}</td>
+        <td>${escapeHtml(user.phone_number || 'N/A')}</td>
         <td>${formattedDate}</td>
         <td>
           <div class="table-actions">
@@ -1897,18 +1897,18 @@ document.addEventListener('DOMContentLoaded', function() {
           </div>
           <div class="modal-body">
             <form id="user-form">
-              <input type="hidden" id="user-id" value="${user.users_id}">
+              <input type="hidden" id="user-id" value="${escapeHtml(user.users_id)}">
               <div class="form-group">
                 <label class="form-label">Username</label>
-                <input type="text" id="user-username" class="form-control" value="${user.username || ''}" placeholder="Enter username">
+                <input type="text" id="user-username" class="form-control" value="${escapeHtml(user.username || '')}" placeholder="Enter username">
               </div>
               <div class="form-group">
                 <label class="form-label">Email</label>
-                <input type="email" id="user-email" class="form-control" value="${user.email || ''}" placeholder="Enter email">
+                <input type="email" id="user-email" class="form-control" value="${escapeHtml(user.email || '')}" placeholder="Enter email">
               </div>
               <div class="form-group">
                 <label class="form-label">Phone Number</label>
-                <input type="text" id="user-phone" class="form-control" value="${user.phone_number || ''}" placeholder="Enter phone number">
+                <input type="text" id="user-phone" class="form-control" value="${escapeHtml(user.phone_number || '')}" placeholder="Enter phone number">
               </div>
               <div class="form-group">
                 <label class="form-label">Password</label>
@@ -2054,9 +2054,9 @@ document.addEventListener('DOMContentLoaded', function() {
       }) : 'N/A'
       
       row.innerHTML = `
-        <td>${user.username || 'N/A'}</td>
-        <td>${user.email || 'N/A'}</td>
-        <td>${user.phone_number || 'N/A'}</td>
+        <td>${escapeHtml(user.username || 'N/A')}</td>
+        <td>${escapeHtml(user.email || 'N/A')}</td>
+        <td>${escapeHtml(user.phone_number || 'N/A')}</td>
         <td>${formattedDate}</td>
         <td>
           <div class="table-actions">
