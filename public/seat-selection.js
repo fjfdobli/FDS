@@ -289,7 +289,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const seatTypeDisplay = seat.type.type.charAt(0).toUpperCase() + seat.type.type.slice(1)
       
       seatItem.innerHTML = `
-        <span class="seat-identifier">${seat.id} (${seatTypeDisplay})</span>
+        <span class="seat-identifier">${escapeHtml(seat.id)} (${escapeHtml(seatTypeDisplay)})</span>
         <span class="seat-price">$${seat.price.toFixed(2)}</span>
       `
       
@@ -497,15 +497,15 @@ document.addEventListener('DOMContentLoaded', function() {
           <div class="showtime-details">
             <div class="showtime-detail">
               <span class="showtime-label">Screen</span>
-              <span class="showtime-value">${screenName}</span>
+              <span class="showtime-value">${escapeHtml(screenName)}</span>
             </div>
             <div class="showtime-detail">
               <span class="showtime-label">Theater</span>
-              <span class="showtime-value">${theaterName}</span>
+              <span class="showtime-value">${escapeHtml(theaterName)}</span>
             </div>
             <div class="showtime-detail">
               <span class="showtime-label">Available</span>
-              <span class="showtime-value">${showtime.available_seats || 'Unknown'} seats</span>
+              <span class="showtime-value">${escapeHtml(showtime.available_seats || 'Unknown')} seats</span>
             </div>
           </div>
           <div class="showtime-price">
@@ -560,7 +560,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="error-state">
           <i class="fas fa-exclamation-circle"></i>
           <h3>Error loading showtimes</h3>
-          <p>${error.message || 'An unexpected error occurred'}</p>
+          <p>${escapeHtml(error.message || 'An unexpected error occurred')}</p>
           <button id="retry-showtimes" class="btn btn-primary">Retry</button>
         </div>
       `
@@ -917,7 +917,7 @@ document.addEventListener('DOMContentLoaded', function() {
           <span class="notification-icon">
             <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'info' ? 'info-circle' : 'exclamation-circle'}"></i>
           </span>
-          <span>${message}</span>
+          <span>${escapeHtml(message)}</span>
         </div>
         <button class="notification-close">&times;</button>
       `;
